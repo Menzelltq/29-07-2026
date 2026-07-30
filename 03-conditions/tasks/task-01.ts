@@ -45,6 +45,7 @@ function daysInMonth(month: number): number {
     case 10: return 30;
     case 11: return 30;
     case 12: return 31;
+    default: return 6767;
   }
 }
 
