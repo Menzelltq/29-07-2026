@@ -13,4 +13,21 @@
  *  - Grand total
  *  - Final payment
  * 2. Display the calculation results.
- */
+ */     
+
+let friedchickenprice : number =18000;
+let mineralwaterprice : number=5000;
+const member : boolean= true;
+const memberdiscount : number = 10000;
+
+const totalprice = {
+    hitung:(friedchickenprice: number, mineralwaterprice: number, friedchickenbought: number, mineralwaterbought: number, member: boolean ) =>
+    (
+        (friedchickenprice * friedchickenbought) + (mineralwaterbought * mineralwaterprice) - 10000
+        
+    )
+}
+const pembelian = [
+    totalprice.hitung(18000, 5000, 3,2, true)
+]
+console.log(pembelian)

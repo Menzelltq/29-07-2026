@@ -17,3 +17,11 @@
  * - Bonus
  * - Final salary
  */
+const EmployeeName: string="dimas";
+const basicSalary: number=5000000;
+const overtimehours: number=12;
+const overtimerate: number=50000;
+let bonus = overtimehours >= 10 ? 300000 : 0
+const totalsalary: number=(basicSalary + (overtimehours*overtimerate) + bonus);
+
+console.log(EmployeeName, totalsalary)

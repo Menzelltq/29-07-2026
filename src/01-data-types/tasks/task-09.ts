@@ -13,4 +13,18 @@
  * 1. Define a proper type for the participant information.
  * 2. Store the participant data in a single collection.
  * 3. Display the participant data using console.log.
- */
+    */
+
+const studentInfo = {
+    participant: (studentID: string, name: string, age: number, hasPaid: boolean) => ({
+        studentID, name, age, hasPaid
+    })
+};
+
+const studentData = [
+    studentInfo.participant("ST001", "Ahmad Fauzi", 16, true),
+    studentInfo.participant("ST002", "Siti Nurhaliza", 17, false),
+    studentInfo.participant("ST003", "Budi Santoso", 16, true)
+];
+
+console.log(studentData);

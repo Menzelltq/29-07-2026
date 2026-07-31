@@ -34,3 +34,32 @@
  * - Free shipping eligibility
 
  */
+const keyboardPrice: number = 850000;
+const wirelessMousePrice: number = 275000;
+const monitorStandPrice: number = 420000;
+
+const voucherValue: number = 100000;
+const isPremiumMember: boolean = true;
+const rewardPointRate: number = 50000;
+
+const subtotal: number = keyboardPrice + (wirelessMousePrice * 2) + monitorStandPrice;
+const membershipDiscount: number = isPremiumMember ? subtotal * 0.1 : 0;
+const paymentBeforeVoucher: number = subtotal - membershipDiscount;
+const paymentAfterVoucher: number = paymentBeforeVoucher - voucherValue;
+
+const vat: number = paymentAfterVoucher * 0.11;
+const finalPayment: number = paymentAfterVoucher + vat;     
+
+const rewardPoints: number = Math.floor(paymentAfterVoucher / rewardPointRate);
+const freeShippingEligibility: boolean = isPremiumMember || paymentAfterVoucher > 1500000;
+
+console.log("Product Subtotal:", subtotal);
+console.log("Membership Discount:", membershipDiscount);
+console.log("Payment Before Voucher:", paymentBeforeVoucher);
+
+console.log("Payment After Voucher:", paymentAfterVoucher);
+console.log("VAT:", vat);
+console.log("Final Payment:", finalPayment);
+console.log("Reward Points Earned:", rewardPoints);
+console.log("Free Shipping Eligibility:", freeShippingEligibility ? "Eligible" : "Not Eligible");
+

@@ -22,3 +22,14 @@
  *  - Calculate the final payment.
 
  */
+const keyboardprice: number=850000;
+const wirelessmouse: number=275000;
+const mousepad: number=120000;
+const premium: boolean=true;
+const discountpremium = premium ? "free shipping" : "no free shipping" 
+
+
+const total: number=(keyboardprice + (wirelessmouse * 2) + mousepad);
+const grandtotal = total>1000000 ? (total*0.9) : total
+
+console.log(discountpremium, grandtotal)

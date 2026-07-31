@@ -14,3 +14,12 @@
  * Task: Store and display the result in a variable named "isEligible"
 
  */
+const finalscore: number =82;
+const Attendance: number=94;
+const tuition: boolean= true;
+
+if(finalscore>75 && Attendance>90 && tuition){
+    console.log("isEligible");
+} else {
+    console.log("Tidak lulus");
+}

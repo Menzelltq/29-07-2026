@@ -21,3 +21,15 @@
  * - Final payment
  * - Whether the guest is eligible for free breakfast
  */
+const Roomprice : number=650000
+const nightsStayed: number=4
+const service : number=120000
+const Tax : number = 89
+const vip : boolean = true;
+const vipdiscount = vip ? 88 : 100
+const freebreakfast = nightsStayed>=3 ? "Free breakfast" : "No free breakfast"
+
+const totalprice = (((Roomprice*vipdiscount)*nightsStayed) + service * Tax)
+
+console.log("Total price: ", totalprice,"&", freebreakfast)
+

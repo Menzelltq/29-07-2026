@@ -8,27 +8,28 @@
 
 // TODO: Return a greeting string: "Hello, {name}! Welcome to {course}."
 function welcomeMessage(name: string, course: string = "TypeScript"): string {
-  return ""; // replace with your code
+  return `Hello, ${name}! Welcome to ${course}`;
 }
 
 // TODO: Return the maximum value in the array (do NOT use Math.max)
 function findMax(numbers: number[]): number {
-  return 0; // replace with your code
-}
+  if (numbers.length === 0) return 0; 
 
+  return numbers.reduce((total, n) => (n > total ? n : total)); 
+}
 // TODO: Return a new array with each number doubled (use .map)
 function doubleAll(numbers: number[]): number[] {
-  return []; // replace with your code
+  return numbers.map((num: number) => num * 2); 
 }
 
 // TODO: Return only numbers greater than threshold (use .filter)
 function filterAbove(numbers: number[], threshold: number): number[] {
-  return []; // replace with your code
+  return numbers.filter((num: number) => num>threshold); // replace with your code
 }
 
 // TODO: Implement using an arrow function assigned to a const
 const square = (n: number): number => {
-  return 0; // replace with your code
+  return n*n; // replace with your code
 };
 
 // --- Tests (do not modify) ---

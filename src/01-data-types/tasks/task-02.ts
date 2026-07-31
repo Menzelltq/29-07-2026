@@ -14,3 +14,17 @@
  * 4. Declare all variables in TypeScript.
  * 5. Display the product data using console.log.
  */
+//jawab
+
+const productName: string="Mechanical Keyboard RGB";
+const productCode: string="KBR-001";
+const originalPrice: number=850000;
+const discountPercentage: number=25;
+const quantity: number=2;
+const discountedPrice: number=originalPrice-(originalPrice*discountPercentage/100);
+const totalPrice: number=discountedPrice*quantity;
+const isPremiumMember: boolean=true;
+const currentStock: number=18;
+
+console.log("=== Product Data ===");
+console.log({ productName, productCode, originalPrice, discountPercentage, quantity, discountedPrice, totalPrice, isPremiumMember, currentStock });

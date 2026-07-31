@@ -10,7 +10,19 @@
  * Task:
  * 
  * 1. dentify all values that should be stored as variables.
+ * student name, student id, assignment score, midterm score, final exam score, attendance score, participates in extracurricular
  * 2. Determine the most appropriate data type for each variable.
  * 3. Create the variable declarations using TypeScript.
  * 4. Display the student data using console.log.
  */
+//answers
+const studentName: string = "Nadia Putri";
+const studentID: string = "ST2026045";
+const assignmentScore: number = 88.5;
+const midtermScore: number = 84;
+const finalExamScore: number = 91.5;
+const attendanceScore: number = 100;
+const participatesInExtracurricular: boolean = true;
+
+console.log("=== Student Data ===");
+console.log({ studentName, studentID, assignmentScore, midtermScore, finalExamScore, attendanceScore, participatesInExtracurricular });

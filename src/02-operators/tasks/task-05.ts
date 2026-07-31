@@ -33,3 +33,17 @@
  * - Calculate the remaining scholarship budget.
  * - Display whether the student is accepted.
  */
+const studentname : string = "Alya putri";
+const studentgpa : number = 3.89;
+const familyincome : number = 4200000;
+const competitioncount: number = 4;
+const disciplinaryrecord: boolean = false;
+const documentscomplete: boolean = true;
+let fundingremains: number =500000000;
+
+if(studentgpa>=3.75 && familyincome<5000000 && competitioncount>=3 && !disciplinaryrecord && documentscomplete){
+    fundingremains=(fundingremains-12000000)
+    console.log("Scolarship Amount Rp12,000,000, University funding remains ", (fundingremains))
+} else {
+    console.log("Scolarship Amount Rp0")
+}
