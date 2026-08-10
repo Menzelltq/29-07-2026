@@ -1,10 +1,4 @@
-function sumUpTo(n: number): number {
-  let count: number = 0;
-  for(let i = 1; i <= n; i++){
-    count += i; 
-  }
-  return count; 
+function filterAbove(numbers: number[], threshold: number): number[] {
+  return numbers.filter((num: number) => num>threshold); 
 }
-
-console.log("sumUpTo(10):", sumUpTo(10)); // Output: 55
-
+console.log("filterAbove([1, 5, 3, 8, 2], 4):", filterAbove([1, 5, 3, 8, 2], 4)); // expected: [5, 8]
