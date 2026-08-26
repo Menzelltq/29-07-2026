@@ -63,3 +63,95 @@ const patients = [
         bill: 350000
     }
 ];
+type Patient = {
+    id: string;
+    name: string;
+    age: number;
+    department: string;
+    admitted: boolean;
+    bill: number;
+}
+
+function TotalPatients(data: Patient[]): number {
+    return data.length;
+}
+
+function admittedPatients(data: Patient[]): number {
+    return data.filter(item => item.admitted).length;
+}
+
+function dischargedPatients(data: Patient[]): number {
+    return data.filter(item => !item.admitted).length;
+}
+
+function eachDepartment(data: Patient[]): { Orthopedics: number; Cardiology: number; Pediatrics: number } {
+    let OrthopedicsCount: number = 0;
+    let PediatricsCount: number = 0;
+    let CardiologyCount: number = 0;
+    
+    for (let i = 0; i < data.length; i++) {
+        let current = data[i];
+        let currentDepartment = current.department;
+        if (currentDepartment === "Cardiology") {
+            CardiologyCount++;
+        } else if (currentDepartment === "Orthopedics") {
+            OrthopedicsCount++;
+        } else {
+            PediatricsCount++;
+        }
+    }
+    return {
+        Orthopedics: OrthopedicsCount,
+        Cardiology: CardiologyCount,
+        Pediatrics: PediatricsCount,
+    };
+}
+
+function HighestBill(data: Patient[]): number {
+    const bills = data.map(item => item.bill);
+    return Math.max(...bills);
+}
+
+function LowestBill(data: Patient[]): number {
+    const bills = data.map(item => item.bill);
+    return Math.min(...bills);
+}
+
+function Averagebills(data: Patient[]): number {
+    const total = TotalBills(data);
+    return total / data.length;
+}
+
+function TotalBills(data: Patient[]): number {
+    return data.reduce((acc, curr) => acc + curr.bill, 0);
+}
+
+function getAdmittedPatientNames(data: Patient[]): string[] {
+    return data
+        .filter(item => item.admitted)
+        .map(item => item.name);       
+}
+
+function printHospitalReport(data: Patient[]): void {
+    console.log("         DAILY HOSPITAL REPORT           ");
+    console.log(`Total Patients             : ${TotalPatients(data)}`);
+    console.log(`Total Admitted Patients    : ${admittedPatients(data)}`);
+    console.log(`Total Discharged Patients  : ${dischargedPatients(data)}`);
+    
+    const admittedNames = getAdmittedPatientNames(data);
+    console.log(`Names of Admitted Patients : ${admittedNames.join(", ")}`);
+    
+    console.log("Department");
+    const { Cardiology, Orthopedics, Pediatrics } = eachDepartment(data);
+    console.log(`Cardiology Department      : ${Cardiology}`);
+    console.log(`Orthopedics Department     : ${Orthopedics}`);
+    console.log(`Pediatrics Department      : ${Pediatrics}`);
+    
+    console.log("Statistics");
+    console.log(`Highest Hospital Bill      : Rp ${HighestBill(data).toLocaleString()}`);
+    console.log(`Lowest Hospital Bill       : Rp ${LowestBill(data).toLocaleString()}`);
+    console.log(`Average Hospital Bill      : Rp ${Averagebills(data).toLocaleString()}`);
+    console.log(`Total Hospital Revenue     : Rp ${TotalBills(data).toLocaleString()}`);
+}
+
+printHospitalReport(patients)   

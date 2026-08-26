@@ -16,6 +16,8 @@
  * 4. Create function to return number of passing students.
  */
 
+import { count } from "node:console";
+
 const scores = [
   82,
   91,
@@ -30,17 +32,34 @@ const scores = [
 ];
 
 function findHighestScore(scores: number[]): number {
-
+  const highestScore = Math.max(...scores);
+  return highestScore
 }
 
 function findLowestScore(scores: number[]): number {
-
+  const lowestScore = Math.min(...scores);
+  return lowestScore
 }
 
 function calculateAverage(scores: number[]): number {
-    
+    const averageScore = scores.reduce((acc, curr) => acc + curr, 0) / scores.length;
+    return averageScore
 }
 
 function countPassedStudents(scores: number[]): number {
+  let totalpassingstudents: number = 0;
+  for(let i = 0; i < scores.length; i++){
+      if(scores[i]>=75){
+        totalpassingstudents++
+      } else {
 
+      }
+
+  }
+  return totalpassingstudents;
 }
+
+console.log(findHighestScore(scores))
+console.log(findLowestScore(scores))
+console.log(calculateAverage(scores))
+console.log(countPassedStudents(scores))

@@ -21,3 +21,15 @@
  * 3. Display the bonus result inside the function.
  * 4. Call the function for every employee.
  */
+
+function showBonusStatus(employeeName: string, PerformanceScore: number){   
+    if(PerformanceScore>=85){
+        console.log(`${employeeName} = bonus approved`)
+    } else {
+        console.log(`${employeeName} = bonus not approved`)
+    }
+}
+
+console.log(showBonusStatus("John Cena", 92))
+console.log(showBonusStatus("Undertaker", 76))
+console.log(showBonusStatus("Rey Mysterio", 88))

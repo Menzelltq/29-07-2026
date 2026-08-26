@@ -54,3 +54,59 @@ const submissions = [
         score: 96
     }
 ];
+
+type StudentType = {
+    student: string;
+    submitted: boolean;
+    score: number;
+};
+
+function getTotalStudents(data: StudentType[]): number {
+    return data.length;
+}
+
+function getSubmittedCount(data: StudentType[]): number {
+    return data.filter(item => item.submitted).length;
+}
+
+function getMissingCount(data: StudentType[]): number {
+    return data.filter(item => !item.submitted).length;
+}
+
+function getPassedCount(data: StudentType[]): number {
+    return data.filter(item => item.submitted && item.score >= 75).length;
+}
+
+function getRevisionCount(data: StudentType[]): number {
+    return data.filter(item => item.submitted && item.score < 75).length;
+}
+
+function getAverageScore(data: StudentType[]): number {
+    const totalScore = data.reduce((acc, curr) => acc + curr.score, 0);
+    return totalScore / data.length;
+}
+
+function getHighestScore(data: StudentType[]): number {
+    const scores = data.map(item => item.score);
+    return Math.max(...scores);
+}
+
+function getLowestScore(data: StudentType[]): number {
+    const scores = data.map(item => item.score);
+    return Math.min(...scores);
+}
+
+function displayReport(data: StudentType[]): void {
+    console.log("=== PRINCIPAL REPORT: LMS SUBMISSIONS ===");
+    console.log(`Total students        : ${getTotalStudents(data)}`);
+    console.log(`Submitted assignments : ${getSubmittedCount(data)}`);
+    console.log(`Missing assignments   : ${getMissingCount(data)}`);
+    console.log(`Passed students       : ${getPassedCount(data)}`);
+    console.log(`Requiring revision    : ${getRevisionCount(data)}`);
+    console.log(`Average score         : ${getAverageScore(data).toFixed(2)}`);
+    console.log(`Highest score         : ${getHighestScore(data)}`);
+    console.log(`Lowest score          : ${getLowestScore(data)}`);
+    console.log("=========================================");
+}
+
+displayReport(submissions);

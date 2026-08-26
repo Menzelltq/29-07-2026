@@ -24,3 +24,10 @@
  * 5. Display every student's final grade.
 
  */
+function finalgrade(assignment: number, midterm: number, Final: number){
+    return (assignment*0.3)+(midterm*0.3)+(Final*0.3);
+}
+
+console.log(finalgrade(85,80,92))
+console.log(finalgrade(78,75,81))
+console.log(finalgrade(90,88,95))
