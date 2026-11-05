@@ -32,3 +32,20 @@
  *  - Implement the second screening only if the first screening is passed.
  *  - Display the correct result.
  */
+
+const studentName = "Fajar Hidayat";
+const gpa = 3.86;
+const familyIncome = 4200000;
+const competitionCount = 4;
+const hasDisciplinaryRecord = false;
+const documentsComplete = true;
+
+if (gpa >= 3.75 && familyIncome < 5000000) {
+  if (competitionCount >= 3 && !hasDisciplinaryRecord && documentsComplete) {
+    console.log("Scholarship Approved");
+    } else {
+    console.log("Passed First Screening, but Failed Second Screening");
+    }
+}
+
+

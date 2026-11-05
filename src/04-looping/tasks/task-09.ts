@@ -26,3 +26,40 @@ const students = [
     { name: "Gita", score: 92 },
     { name: "Hana", score: 67 }
 ];
+
+let aCount: number = 0;
+let bCount: number = 0;
+let cCount: number = 0;
+let dCount: number = 0;
+
+for(let i = 0; i < students.length; i++) {
+    const student = students[i];
+    const score = student.score;
+    let grade: string;
+    if(score >= 90) {
+        grade = 'A';
+        aCount++;
+    } else if(score >= 80) {
+        grade = 'B';
+        bCount++;
+    } else if(score >= 70) {
+        grade = 'C';
+        cCount++;
+    } else {
+        grade = 'D';
+        dCount++;
+    }
+}
+
+const scores = students.map(student => student.score);
+const highestScore = Math.max(...scores);
+const lowestScore = Math.min(...scores);
+const averageScore = scores.reduce((acc, curr) => acc + curr, 0) / scores.length;   
+
+console.log(`Number of A students: ${aCount}`);
+console.log(`Number of B students: ${bCount}`);
+console.log(`Number of C students: ${cCount}`); 
+console.log(`Number of D students: ${dCount}`);
+console.log(`Highest score: ${highestScore}`);
+console.log(`Lowest score: ${lowestScore}`);
+console.log(`Average score: ${averageScore.toFixed(2)}`);

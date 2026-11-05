@@ -30,3 +30,18 @@
  * 2. Implement both screening stages.
  * 3. Display the loan decision.
  */
+const applicant = "Andi Wijaya";
+const monthlyIncome = 10000000;
+const creditScore = 725;
+const existingDebt = 2500000;
+const isPermanentEmployee = true;
+
+if (monthlyIncome >= 8000000 && creditScore >= 700) {
+  if (existingDebt <= monthlyIncome * 0.3 && isPermanentEmployee) {
+    console.log("Loan Approved");
+    } else {
+    console.log("Manual Review");
+  }
+} else {
+  console.log("Loan Rejected");
+}

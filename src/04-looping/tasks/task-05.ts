@@ -24,3 +24,32 @@ const scores = [
     67, 79, 94, 83, 71,
     96, 65, 87, 74, 90
 ];
+    let bronzemedalcount: number = 0;
+    let silvermedalcount: number = 0;
+    let goldmedalcount: number = 0;
+    let nomedalcount: number = 0;
+
+
+for(let i = 0; i < scores.length; i++) {
+    const score = scores[i];
+    let medal: string;
+    if(score >= 95) {
+        medal = 'Gold Medal';
+        goldmedalcount++;
+    } else if(score >= 85) {
+        medal = 'Silver Medal';
+        silvermedalcount++;
+    } else if(score >= 75) {
+        medal = 'Bronze Medal';
+        bronzemedalcount++;
+    } else {
+        medal = 'No Medal';
+        nomedalcount++;
+    }
+
+}
+console.log(`Number of Gold Medal winners: ${goldmedalcount}`);
+console.log(`Number of Silver Medal winners: ${silvermedalcount}`);
+console.log(`Number of Bronze Medal winners: ${bronzemedalcount}`);
+console.log(`Number of students without medals: ${nomedalcount}`);
+console.log(`Average competition score: ${(scores.reduce((acc, curr) => acc + curr, 0) / scores.length).toFixed(2)}`);

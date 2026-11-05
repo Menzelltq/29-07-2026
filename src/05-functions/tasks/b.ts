@@ -1,25 +1,54 @@
-type AksiLanjutan = (total: number) => void;
+/**
+ * A school has attendance data below.
+ * Tasks:
+ * 1. Get all student's names who are present
+ * expected array: ["Andi","Citra"]
+ * 2. Get all students who are absent
+ * expected array: ["Budi"]
+ * 3. Get students who are late
+ * expected array: ["Deni"]
+ * 4. Generate array that contains {name, status}
+ */
 
-function prosesPembayaranNyata(total: number, metode: string, callback: AksiLanjutan) {
-  console.log(`\n--- Memproses Pembayaran ${metode} ---`);
-  
-  // REALITA NYATA: Status sukses ditentukan secara acak (Simulasi Saldo Cukup/Habis)
-  // Math.random() > 0.5 akan menghasilkan true atau false secara acak setiap kali dijalankan
-  const sukses: boolean = Math.random() > 0.1; // 10% kemungkinan gagal
-  
-  if (sukses) {
-    console.log(`✅ Pembayaran Berhasil!`);
-    callback(total); // Callback hanya berjalan JIKA sukses
-  } else {
-    // Jika gagal, callback tidak akan pernah dipanggil
-    console.log(`❌ Pembayaran Gagal! Saldo Anda tidak mencukupi atau sistem sibuk.`);
-  }
-}
+const students = [
+    { id: 1, name: "Andi" },
+    { id: 2, name: "Budi" },
+    { id: 3, name: "Citra" },
+    { id: 4, name: "Deni" },
+];
 
-// Penggunaan fungsi
-const kirimStruk = (nominal: number) => {
-  console.log(`[Struk] Berhasil mengirim struk belanja Rp${nominal}`);
-};
+const attendance = [
+    { studentId: 1, status: "present" },
+    { studentId: 2, status: "absent" },
+    { studentId: 3, status: "present" },
+    { studentId: 4, status: "late" },
+];
 
-// Coba jalankan fungsi ini beberapa kali di komputer Anda
-prosesPembayaranNyata(75000, "OVO", kirimStruk);
+const presentStudents = students.filter((student) => 
+  attendance.some((record) => record.studentId === student.id && record.status === "present")
+).map((student) => student.name)
+
+const absentStudents = students.filter((student)=> 
+  attendance.some((record) => record.studentId === student.id && record.status === "absent" )
+).map((student) => student.name)
+
+const lateStudents = students.filter((student)=> 
+  attendance.some((record) => record.studentId === student.id && record.status === "late" )
+).map((student) => student.name)
+
+const studentStatuses = students.map((student) => {
+
+    const record = attendance.find(
+        (r) => r.studentId === student.id
+    );
+
+    return {
+        name: student.name,
+        status: record ? record.status : "unknown"
+    };
+
+});
+
+
+console.log(presentStudents)
+console.log(absentStudents)

@@ -1,41 +1,66 @@
 /**
- * Module 06: OOP — Task 01
- *
- * Instructions:
- * 1. Create the classes and methods as described.
- * 2. Run: npm run example src/06-oop/tasks/task-01.ts
+ * A school wants to create a simple student profile system. 
+ * Every student has a student ID, name, age, major, and current grade level. 
+ * The school also wants the system to display a student's profile.
+ * For example, a student named Lionel Messi has the following information:
+ * | Property   | Value                |
+ * | ---------- | -------------------- |
+ * | Student ID | ST001                |
+ * | Name       | Lionel Messi         |
+ * | Age        | 17                   |
+ * | Major      | Software Engineering |
+ * | Grade      | 11                   |
+ * 
+ * The program should allow the school to create multiple student objects with different information.
+ * Student Tasks
+ * Create a class named with "Student"
+ * 
+ * The class should have:
+ * studentId
+ * name
+ * age
+ * major
+ * grade
+ * 
+ * Use a constructor to initialize all properties.
+ * Create a method: showProfile()
+ * that displays the student's information.
+ * Then create at least three student objects.
  */
 
-// TODO: Create an interface `Animal` with properties: name (string), species (string)
-//        and method: speak(): string
+class Student {
+  studentId: string;
+  name: string;
+  age: number;
+  major: string;
+  grade: number;
 
-// TODO: Create a class `Dog` that implements `Animal`
-//        - Constructor takes name and species (default species = "Dog")
-//        - speak() returns "{name} says: Woof!"
+  constructor(studentId: string, name: string, age: number, major: string, grade: number) {
+    this.studentId = studentId;
+    this.name = name;
+    this.age = age;
+    this.major = major;
+    this.grade = grade;
+  }
 
-// TODO: Create a class `Cat` that implements `Animal`
-//        - Constructor takes name and species (default species = "Cat")
-//        - speak() returns "{name} says: Meow!"
+  showProfile() {
+    console.log(`Student ID: ${this.studentId}`);
+    console.log(`Name: ${this.name}`);
+    console.log(`Age: ${this.age}`);
+    console.log(`Major: ${this.major}`);
+    console.log(`Grade: ${this.grade}`);
+    console.log("------------------------");
+  }
+}
 
-// TODO: Create an abstract class `Vehicle` with:
-//        - protected property: brand (string)
-//        - abstract method: getInfo(): string
-//        - concrete method: getBrand(): string that returns brand
+// Objek 1
+const student1 = new Student("ST001", "Lionel Messi", 17, "Software Engineering", 11);
+// Objek 2
+const student2 = new Student("ST002", "Cristiano Ronaldo", 18, "Computer Network", 12);
+// Objek 3
+const student3 = new Student("ST003", "Neymar Jr", 16, "Multimedia", 10);
 
-// TODO: Create class `Car` extending `Vehicle`
-//        - Constructor takes brand and model (string)
-//        - getInfo() returns "{brand} {model}"
-
-// Uncomment and use after completing the TODOs:
-/*
-const dog = new Dog("Buddy");
-const cat = new Cat("Whiskers");
-const car = new Car("Toyota", "Camry");
-
-console.log(dog.speak());   // expected: "Buddy says: Woof!"
-console.log(cat.speak());   // expected: "Whiskers says: Meow!"
-console.log(car.getInfo()); // expected: "Toyota Camry"
-console.log(car.getBrand()); // expected: "Toyota"
-*/
-
-console.log("Complete the TODOs above, then uncomment the test code.");
+// Menampilkan profil
+student1.showProfile();
+student2.showProfile();
+student3.showProfile();

@@ -42,8 +42,19 @@ function findLowestScore(scores: number[]): number {
 }
 
 function calculateAverage(scores: number[]): number {
-    const averageScore = scores.reduce((acc, curr) => acc + curr, 0) / scores.length;
-    return averageScore
+    
+  
+
+
+
+
+
+
+
+
+
+
+  
 }
 
 function countPassedStudents(scores: number[]): number {

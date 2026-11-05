@@ -45,3 +45,25 @@ Student Tasks
 - Use nested conditional statements.
 - Display the final registration result.
  */
+
+const studentName = "Nadia Putri";
+const isActiveStudent = true;
+const isTuitionPaid = true;
+const hasPassedProgrammingFundamentals = true;
+const hasPassedDatabaseSystems = true;
+const gpa = 3.45;
+const isSeatsAvailable = false;
+
+if (isActiveStudent && isTuitionPaid) {
+  if (hasPassedProgrammingFundamentals && hasPassedDatabaseSystems && gpa >= 3.20) {
+    if (isSeatsAvailable) {
+      console.log(`${studentName}: Registration Successful`);
+    } else {
+      console.log(`${studentName}: Added to Waiting List`);
+    }
+  } else {
+    console.log(`${studentName}: Academic Requirements Not Met`);
+  }
+} else {
+  console.log(`${studentName}: Registration Rejected`);
+}

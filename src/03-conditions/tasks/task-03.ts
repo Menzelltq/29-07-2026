@@ -18,3 +18,16 @@
  * 2. Implement the business rules using if...else if...else.
  * 3. Display the recommended package.
  */
+
+
+const customerName = "Raka Saputra";
+const monthlyUsage = 124;
+
+if (monthlyUsage < 50) {
+  console.log("Recommended Package: Basic");
+} else if (monthlyUsage >= 50 && monthlyUsage <= 150) {
+  console.log("Recommended Package: Standard");
+} else {
+  console.log("Recommended Package: Premium");
+}
+

@@ -23,3 +23,25 @@
  * 2. Implement the hospital workflow using conditional statements.
  * 3. Display the patient's destination.
  */
+
+const patientName = "Siti Rahma";
+const isCriticalCondition = false;
+const hasAppointment = true;
+const age = 67;
+const hasInsurance = true;
+
+if (isCriticalCondition) {
+  console.log("Destination: Emergency Room");
+} else if (hasAppointment) {
+  if (age >= 60) {
+    console.log("Destination: Priority Queue");
+  } else {
+    console.log("Destination: Regular Queue");
+  }
+} else {
+  if (hasInsurance) {
+    console.log("Destination: Insurance Registration Counter");
+  } else {
+    console.log("Destination: General Registration Counter");
+  } 
+}

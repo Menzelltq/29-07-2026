@@ -1,41 +1,65 @@
-/**
- * Module 06: OOP — Task 01
- *
- * Instructions:
- * 1. Create the classes and methods as described.
- * 2. Run: npm run example src/06-oop/tasks/task-01.ts
- */
+class Car {
+    public carId: string;
+    public brand: string;
+    private rentalRatePerday: number;
+    private isRented: boolean;
 
-// TODO: Create an interface `Animal` with properties: name (string), species (string)
-//        and method: speak(): string
+    constructor(carId: string, brand: string, rentalRatePerday: number) {
+        this.carId = carId;
+        this.brand = brand;
+        this.rentalRatePerday = rentalRatePerday;
+        this.isRented = false;
+    }
 
-// TODO: Create a class `Dog` that implements `Animal`
-//        - Constructor takes name and species (default species = "Dog")
-//        - speak() returns "{name} says: Woof!"
+    getRentalRate(): number {
+        return this.rentalRatePerday;
+    }
 
-// TODO: Create a class `Cat` that implements `Animal`
-//        - Constructor takes name and species (default species = "Cat")
-//        - speak() returns "{name} says: Meow!"
+    rentCar(): void {
+        if (!this.isRented) {
+            this.isRented = true;
+            console.log(`Mobil ${this.brand} berhasil disewa.`);
+        } else {
+            console.log(`Mobil ${this.brand} sedang disewa.`);
+        }
+    }
 
-// TODO: Create an abstract class `Vehicle` with:
-//        - protected property: brand (string)
-//        - abstract method: getInfo(): string
-//        - concrete method: getBrand(): string that returns brand
+    returnCar(): void {
+        if (this.isRented) {
+            this.isRented = false;
+            console.log(`Mobil ${this.brand} berhasil dikembalikan.`);
+        } else {
+            console.log(`Mobil ${this.brand} sedang ada di garasi.`);
+        }
+    }
 
-// TODO: Create class `Car` extending `Vehicle`
-//        - Constructor takes brand and model (string)
-//        - getInfo() returns "{brand} {model}"
+    calculateTotalFee(days: number): number {
+        return this.rentalRatePerday * days;
+    }
+}
 
-// Uncomment and use after completing the TODOs:
-/*
-const dog = new Dog("Buddy");
-const cat = new Cat("Whiskers");
-const car = new Car("Toyota", "Camry");
+class ElectricCar extends Car {
+    public batteryCapacity: number;
 
-console.log(dog.speak());   // expected: "Buddy says: Woof!"
-console.log(cat.speak());   // expected: "Whiskers says: Meow!"
-console.log(car.getInfo()); // expected: "Toyota Camry"
-console.log(car.getBrand()); // expected: "Toyota"
-*/
+    constructor(carId: string, brand: string, rentalRatePerday: number, batteryCapacity: number) {
+        super(carId, brand, rentalRatePerday);
+        this.batteryCapacity = batteryCapacity;
+    }
 
-console.log("Complete the TODOs above, then uncomment the test code.");
+    calculateTotalFee(days: number): number {
+        const normalFee = this.getRentalRate() * days;
+        const discount = normalFee * 0.1;
+        return normalFee - discount;
+    }
+}
+
+// Uji Coba Objek
+const car1 = new Car("C001", "Toyota", 500000);
+const eCar1 = new ElectricCar("EC001", "Tesla", 1000000, 75);
+
+car1.rentCar();
+console.log(`Total biaya mobil biasa (3 hari): Rp${car1.calculateTotalFee(3)}`);
+car1.returnCar();
+
+eCar1.rentCar();
+console.log(`Total biaya mobil listrik + diskon 10% (3 hari): Rp${eCar1.calculateTotalFee(3)}`);
