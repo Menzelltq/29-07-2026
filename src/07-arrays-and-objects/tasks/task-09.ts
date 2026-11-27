@@ -34,10 +34,12 @@ const posts = [
   },
 ];
 
-const typescriptPosts = posts.filter((post) => post.hashtags.includes("typescript"));
+const typescriptPosts = posts.filter((post) =>
+  post.hashtags.includes("typescript"),
+);
 const nestjsPosts = posts.filter((post) => post.hashtags.includes("nestjs"));
 const mostLikedPost = posts.reduce((mostLiked, post) =>
-  post.likes > mostLiked.likes ? post : mostLiked
+  post.likes > mostLiked.likes ? post : mostLiked,
 );
 const totalLikes = posts.reduce((total, post) => total + post.likes, 0);
 

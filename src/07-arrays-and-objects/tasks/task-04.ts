@@ -31,9 +31,8 @@ const cart = [
 
 const subtotal = cart.reduce(
     (total, item) => total + item.price * item.quantity,
-    0
+    0,
 );
-
 const discountRate = subtotal >= 3000000 ? 0.1 : subtotal >= 2000000 ? 0.05 : 0;
 const discount = subtotal * discountRate;
 const finalSubtotal = subtotal - discount;

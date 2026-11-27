@@ -48,10 +48,15 @@ const products = [
 
 const availableProducts = products.filter((product) => product.stock > 0);
 const productNames = products.map((product) => product.name);
-const totalValue = products.reduce((sum, product) => sum + product.price * product.stock, 0);
-const sortedAvailableProducts = availableProducts.sort((a, b) => b.price - a.price);
+const totalStockValue = products.reduce(
+    (total, product) => total + product.price * product.stock,
+    0,
+);
+const availableProductsByPrice = [...availableProducts].sort(
+    (a, b) => b.price - a.price,
+);
 
 console.log("Available products:", availableProducts);
 console.log("Product names:", productNames);
-console.log("Total value of products in stock:", totalValue);
-console.log("Sorted available products (most expensive → cheapest):", sortedAvailableProducts);
+console.log("Total value of products in stock:", totalStockValue);
+console.log("Available products by price:", availableProductsByPrice);

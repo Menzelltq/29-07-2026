@@ -25,26 +25,34 @@ const borrowings = [
     { student: "Andi", bookId: 3, days: 8 },
 ];
 
-const andiBorrowings = borrowings.filter((borrowing) => borrowing.student === "Andi");
-const borrowingsWithBooks = borrowings.map((borrowing) => ({
-    ...borrowing,
-    book: books.find((book) => book.id === borrowing.bookId),
-}));
+const borrowingDetails = borrowings.map((borrowing) => {
+    const book = books.find((item) => item.id === borrowing.bookId);
+    if (!book) {
+        throw new Error(`No book found for ID ${borrowing.bookId}`);
+    }
+
+    return { ...borrowing, book };
+});
+const andiBorrowings = borrowingDetails.filter(
+    (borrowing) => borrowing.student === "Andi",
+);
 const programmingBookBorrowers = [
     ...new Set(
-        borrowingsWithBooks
-            .filter((borrowing) => borrowing.book?.category === "Programming")
-            .map((borrowing) => borrowing.student)
+        borrowingDetails
+            .filter((borrowing) => borrowing.book.category === "Programming")
+            .map((borrowing) => borrowing.student),
     ),
 ];
-const borrowingCount = borrowings.length;
-const averageBorrowingDuration =
-    borrowings.reduce((total, borrowing) => total + borrowing.days, 0) / borrowingCount;
-const longBorrowers = borrowings.filter((borrowing) => borrowing.days > 7);
+const averageBorrowingDays =
+    borrowings.reduce((total, borrowing) => total + borrowing.days, 0) /
+    borrowings.length;
+const longBorrowers = borrowings
+    .filter((borrowing) => borrowing.days > 7)
+    .map((borrowing) => borrowing.student);
 
-console.log("Andi's borrowings:", andiBorrowings);
-console.log("Borrowings with book information:", borrowingsWithBooks);
-console.log("Students who borrowed programming books:", programmingBookBorrowers);
-console.log("Total borrowing transactions:", borrowingCount);
-console.log("Average borrowing duration:", averageBorrowingDuration);
-console.log("Borrowings longer than 7 days:", longBorrowers);
+console.log("Andi's borrowing transactions:", andiBorrowings);
+console.log("Borrowings with book information:", borrowingDetails);
+console.log("Programming book borrowers:", programmingBookBorrowers);
+console.log("Total borrowing transactions:", borrowings.length);
+console.log("Average borrowing duration:", averageBorrowingDays);
+console.log("Borrowers with more than 7 days:", longBorrowers);

@@ -28,22 +28,23 @@ const students = [
 const correctAnswers = ["A", "B", "C", "A", "B"];
 
 const studentScores = students.map((student) => ({
-    ...student,
+    id: student.id,
+    name: student.name,
     score: student.answers.reduce(
-        (score, answer, index) => score + (answer === correctAnswers[index] ? 20 : 0),
-        0
+        (score, answer, index) =>
+            score + (answer === correctAnswers[index] ? 20 : 0),
+        0,
     ),
 }));
-
-const passedStudents = studentScores.filter((student) => student.score > 70);
+const passingStudents = studentScores.filter((student) => student.score > 70);
 const highestScoringStudent = studentScores.reduce((highest, student) =>
-    student.score > highest.score ? student : highest
+    student.score > highest.score ? student : highest,
 );
 const averageScore =
     studentScores.reduce((total, student) => total + student.score, 0) /
     studentScores.length;
 
 console.log("Student scores:", studentScores);
-console.log("Passed students:", passedStudents);
+console.log("Passing students:", passingStudents);
 console.log("Highest-scoring student:", highestScoringStudent);
-console.log("Class average score:", averageScore);
+console.log("Class average:", averageScore);

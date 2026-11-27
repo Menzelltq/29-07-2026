@@ -36,27 +36,40 @@ const orders = [
     },
 ];
 
-const completedOrders = orders.filter((order) => order.status === "completed");
-const ordersWithTotals = completedOrders.map((order) => ({
+const orderTotals = orders.map((order) => ({
     ...order,
     total: order.items.reduce(
         (total, item) => total + item.price * item.quantity,
-        0
+        0,
     ),
 }));
-const highestSpendingCustomer = ordersWithTotals.reduce((highest, order) =>
-    order.total > highest.total ? order : highest
+const completedOrders = orderTotals.filter(
+    (order) => order.status === "completed",
 );
-const completedOrderRevenue = ordersWithTotals.reduce(
+const customerTotals = completedOrders.reduce<Record<string, number>>(
+    (totals, order) => {
+        totals[order.customer] = (totals[order.customer] ?? 0) + order.total;
+        return totals;
+    },
+    {},
+);
+const topSpender = Object.entries(customerTotals).reduce((highest, current) =>
+    current[1] > highest[1] ? current : highest,
+);
+const completedRevenue = completedOrders.reduce(
     (total, order) => total + order.total,
-    0
+    0,
 );
 const purchasedProducts = [
-    ...new Set(ordersWithTotals.flatMap((order) => order.items.map((item) => item.product))),
+    ...new Set(
+        completedOrders.flatMap((order) =>
+            order.items.map((item) => item.product),
+        ),
+    ),
 ];
 
+console.log("Orders with totals:", orderTotals);
 console.log("Completed orders:", completedOrders);
-console.log("Completed orders with totals:", ordersWithTotals);
-console.log("Customer who spent the most:", highestSpendingCustomer.customer);
-console.log("Revenue from completed orders:", completedOrderRevenue);
+console.log("Customer who spent the most:", topSpender);
+console.log("Revenue from completed orders:", completedRevenue);
 console.log("Purchased products:", purchasedProducts);

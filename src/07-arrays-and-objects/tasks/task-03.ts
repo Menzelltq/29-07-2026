@@ -24,24 +24,26 @@ const attendance = [
     { studentId: 4, status: "late" },
 ];
 
-const presentStudents = students.filter((student) =>
-    attendance.some((record) => record.studentId === student.id && record.status === "present")
-).map((student) => student.name);
+const attendanceWithNames = attendance.map((record) => {
+    const student = students.find((item) => item.id === record.studentId);
+    if (!student) {
+        throw new Error(`No student found for ID ${record.studentId}`);
+    }
 
-const absentStudents = students.filter((student) =>
-    attendance.some((record) => record.studentId === student.id && record.status === "absent")
-).map((student) => student.name);
-
-const lateStudents = students.filter((student) =>
-    attendance.some((record) => record.studentId === student.id && record.status === "late")
-).map((student) => student.name);
-
-const studentStatuses = students.map((student) => {
-    const record = attendance.find((r) => r.studentId === student.id);
-    return { name: student.name, status: record ? record.status : "unknown" };
+    return { name: student.name, status: record.status };
 });
 
-console.log("Present students:", presentStudents);
-console.log("Absent students:", absentStudents);
-console.log("Late students:", lateStudents);
-console.log("Student statuses:", studentStatuses);
+const presentNames = attendanceWithNames
+    .filter((record) => record.status === "present")
+    .map((record) => record.name);
+const absentNames = attendanceWithNames
+    .filter((record) => record.status === "absent")
+    .map((record) => record.name);
+const lateNames = attendanceWithNames
+    .filter((record) => record.status === "late")
+    .map((record) => record.name);
+
+console.log("Present students:", presentNames);
+console.log("Absent students (task 2 expected result):", absentNames);
+console.log("Late students:", lateNames);
+console.log("Attendance by student:", attendanceWithNames);

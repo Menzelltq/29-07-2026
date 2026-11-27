@@ -72,54 +72,64 @@ const submissions = [
     },
 ];
 
-const studentResults = submissions.map((submission) => {
-    const correct = submission.answers.reduce((total, answer) => {
-        const question = questions.find((item) => item.id === answer.questionId);
-        return total + (question?.correctAnswer === answer.answer ? 1 : 0);
-    }, 0);
+const scoredSubmissions = submissions.map((submission) => {
+    const submittedAnswers = new Map(
+        submission.answers.map(({ questionId, answer }) => [questionId, answer]),
+    );
+    const results = questions.map((question) => ({
+        questionId: question.id,
+        category: question.category,
+        isCorrect: submittedAnswers.get(question.id) === question.correctAnswer,
+    }));
+    const correct = results.filter((result) => result.isCorrect).length;
 
     return {
         student: submission.student,
         correct,
         wrong: questions.length - correct,
         score: correct * 25,
+        results,
     };
 });
+const studentResults = scoredSubmissions.map(({ student, correct, wrong, score }) => ({
+    student,
+    correct,
+    wrong,
+    score,
+}));
+const categoryAverages = [...new Set(questions.map((question) => question.category))]
+    .map((category) => {
+        const averageScore =
+            scoredSubmissions.reduce((total, submission) => {
+                const correctInCategory = submission.results.filter(
+                    (result) =>
+                        result.category === category && result.isCorrect,
+                ).length;
+                return total + correctInCategory * 25;
+            }, 0) / scoredSubmissions.length;
 
-const categoryAverages = questions.reduce<Record<string, number>>((averages, question) => {
-    const correctResponses = submissions.reduce(
-        (total, submission) =>
-            total +
-            (submission.answers.some(
-                (answer) =>
-                    answer.questionId === question.id &&
-                    answer.answer === question.correctAnswer
-            )
-                ? 1
-                : 0),
-        0
-    );
-    averages[question.category] =
-        (averages[question.category] ?? 0) +
-        (correctResponses * 25) / submissions.length;
-    return averages;
-}, {});
-
-const scores = studentResults.map((result) => result.score);
-const totalStudents = studentResults.length;
-const passedStudents = studentResults.filter((result) => result.score >= 70).length;
+        return { category, averageScore };
+    });
+const totalScore = scoredSubmissions.reduce(
+    (total, submission) => total + submission.score,
+    0,
+);
+const passedStudents = scoredSubmissions.filter(
+    (submission) => submission.score >= 70,
+).length;
+const roundToTwo = (value: number) => Math.round(value * 100) / 100;
 const examAnalytics = {
-    totalStudents,
-    averageScore: Number(
-        (scores.reduce((total, score) => total + score, 0) / totalStudents).toFixed(2)
-    ),
-    highestScore: Math.max(...scores),
-    lowestScore: Math.min(...scores),
+    totalStudents: scoredSubmissions.length,
+    averageScore: roundToTwo(totalScore / scoredSubmissions.length),
+    highestScore: Math.max(...scoredSubmissions.map((submission) => submission.score)),
+    lowestScore: Math.min(...scoredSubmissions.map((submission) => submission.score)),
     passedStudents,
-    failedStudents: totalStudents - passedStudents,
-    passRate: Number(((passedStudents / totalStudents) * 100).toFixed(2)),
+    failedStudents: scoredSubmissions.length - passedStudents,
+    passRate: roundToTwo(
+        (passedStudents / scoredSubmissions.length) * 100,
+    ),
 };
 
 console.log("Student results:", studentResults);
 console.log("Average score by category:", categoryAverages);
-console.log("Exam analytics:", examAnalytics);
+console.log("Final exam analytics:", examAnalytics);

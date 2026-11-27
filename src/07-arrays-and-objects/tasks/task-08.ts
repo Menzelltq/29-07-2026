@@ -33,19 +33,21 @@ const employees = [
     },
 ];
 
-const employeesWithAverageScores = employees.map((employee) => ({
+const employeeAverages = employees.map((employee) => ({
     name: employee.name,
     averageScore:
         employee.projects.reduce((total, project) => total + project.score, 0) /
         employee.projects.length,
 }));
-const highPerformers = employeesWithAverageScores.filter(
-    (employee) => employee.averageScore > 85
+const employeesAbove85 = employeeAverages.filter(
+    (employee) => employee.averageScore > 85,
 );
-const employeesWithLowScores = employees.filter((employee) =>
-    employee.projects.some((project) => project.score < 80)
-);
+const employeesWithLowProject = employees
+    .filter((employee) =>
+        employee.projects.some((project) => project.score < 80),
+    )
+    .map((employee) => employee.name);
 
-console.log("Employee average scores:", employeesWithAverageScores);
-console.log("Employees with an average above 85:", highPerformers);
-console.log("Employees with a project score below 80:", employeesWithLowScores);
+console.log("Employee average scores:", employeeAverages);
+console.log("Employees with average above 85:", employeesAbove85);
+console.log("Employees with a project score below 80:", employeesWithLowProject);
